@@ -39,7 +39,7 @@ const letterVariants: Variants = {
     rotateX: 0,
     y: 0,
     transition: {
-      type: "spring", // ✅ now properly inferred
+      type: "spring" as const,
       stiffness: 100,
       damping: 10
     }
@@ -67,13 +67,13 @@ const ScrambleName = ({ text }: { text: string }) => {
     }
   };
   
-  const letterVariants = {
+  const letterVariants: Variants = {
     hidden: { opacity: 0, rotateX: -90, y: 20 },
     visible: { 
       opacity: 1, 
       rotateX: 0, 
       y: 0, 
-      transition: { type: "spring", stiffness: 200, damping: 10 } 
+      transition: { type: "spring" as const, stiffness: 200, damping: 10 } 
     }
   };
 
