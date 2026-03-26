@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { motion, useMotionValue, useTransform, animate, useAnimation, AnimatePresence, useScroll } from "framer-motion";
+import { useMotionValue, useTransform, animate, useAnimation, AnimatePresence, useScroll } from "framer-motion";
 import { Github, Linkedin, Mail, ExternalLink, ChevronRight, Terminal } from "lucide-react";
 import { AntiGravityCanvas } from "@/components/ui/particle-effect-for-hero";
 import AnimatedBackground from "@/components/AnimatedBackground";
@@ -10,6 +10,7 @@ import ProjectsShowcase from "@/components/ProjectsShowcase";
 import EducationTimeline from "@/components/EducationTimeline";
 import Certifications from "@/components/Certifications";
 import ContactSection from "@/components/ContactSection";
+import { motion, Variants } from "framer-motion";
 
 const AnimatedCounter = ({ from, to, delay, suffix = "" }: { from: number, to: number, delay: number, suffix?: string }) => {
   const count = useMotionValue(from);
@@ -25,6 +26,24 @@ const AnimatedCounter = ({ from, to, delay, suffix = "" }: { from: number, to: n
   }, [count, delay, to]);
 
   return <motion.span>{rounded}</motion.span>;
+};
+
+const letterVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    rotateX: 90,
+    y: 50
+  },
+  visible: {
+    opacity: 1,
+    rotateX: 0,
+    y: 0,
+    transition: {
+      type: "spring", // ✅ now properly inferred
+      stiffness: 100,
+      damping: 10
+    }
+  }
 };
 
 const ScrambleName = ({ text }: { text: string }) => {
